@@ -1,0 +1,45 @@
+services:
+  gophish:
+    build:
+      context: .
+      args:
+        GOPHISH_VERSION: ${GOPHISH_VERSION:-0.12.1}
+    container_name: gophish
+    restart: unless-stopped
+    ports:
+      - "${ADMIN_PORT:-3333}:3333"
+      - "${PHISH_PORT:-8080}:8080"
+    volumes:
+      - gophish-data:/opt/gophish/data
+    environment:
+      - TZ=${TZ:-America/Bogota}
+    healthcheck:
+      test: ["CMD", "wget", "--no-check-certificate", "-qO-", "https://localhost:3333/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: mailhog
+    restart: unless-stopped
+    ports:
+      - "1025:1025"   # SMTP (configura este en GoPhish como servidor de envío)
+      - "8025:8025"   # Web UI para revisar correos enviados
+    environment:
+      - TZ=${TZ:-America/Bogota}
+
+  awareness:
+    image: nginx:alpine
+    container_name: gophish-awareness
+    restart: unless-stopped
+    ports:
+      - "9000:80"
+    volumes:
+      - ./campaigns/usb-awareness/awareness_page.html:/usr/share/nginx/html/index.html:ro
+    environment:
+      - TZ=${TZ:-America/Bogota}
+
+volumes:
+  gophish-data:

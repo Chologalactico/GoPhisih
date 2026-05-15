@@ -1,0 +1,22 @@
+# GoPhish database y certificados generados en runtime
+data/
+*.db
+*.key
+*.crt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+
+# Docker volumes locales
+.docker/
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo

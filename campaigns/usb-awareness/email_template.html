@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+        PLANTILLA DE EMAIL – CAMPAÑA USB AWARENESS
+        ─────────────────────────────────────────────────────────────────
+        Variables GoPhish disponibles:
+          {{.FirstName}}    → Nombre del destinatario
+          {{.LastName}}     → Apellido
+          {{.Email}}        → Correo del destinatario
+          {{.URL}}          → URL de phishing (OBLIGATORIO para tracking)
+          {{.TrackingURL}}  → Pixel de seguimiento (apertura de correo)
+        ─────────────────────────────────────────────────────────────────
+        Asunto sugerido:
+          [ACCIÓN REQUERIDA] Verificación de identidad – Portal Académico USB
+    -->
+    <style>
+        body    { margin:0; padding:0; background:#f0f2f5; font-family:'Segoe UI',Arial,sans-serif; }
+        table   { border-collapse:collapse; }
+        a       { color:#003087; }
+        .wrapper{ background:#f0f2f5; padding:32px 16px; }
+        .email-container {
+            background:#ffffff;
+            max-width:600px;
+            margin:0 auto;
+            border-radius:10px;
+            overflow:hidden;
+            box-shadow:0 4px 20px rgba(0,0,0,.1);
+        }
+        /* Header */
+        .header {
+            background:#003087;
+            padding:28px 32px;
+            text-align:center;
+        }
+        .header-logo-ring {
+            display:inline-block;
+            border:2.5px solid #C8A741;
+            border-radius:50%;
+            width:52px; height:52px;
+            line-height:52px;
+            text-align:center;
+            margin-bottom:10px;
+        }
+        .header-logo-ring span { font-size:22px; }
+        .header-name {
+            color:#ffffff;
+            font-size:15px;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:.8px;
+            margin:0;
+        }
+        .header-dept {
+            color:#C8A741;
+            font-size:11px;
+            font-weight:600;
+            letter-spacing:1.5px;
+            text-transform:uppercase;
+            margin:4px 0 0;
+        }
+        /* Alert strip */
+        .alert-strip {
+            background:#fef3cd;
+            border-top:3px solid #ffc107;
+            border-bottom:3px solid #ffc107;
+            padding:10px 32px;
+            text-align:center;
+            font-size:12px;
+            color:#856404;
+            font-weight:600;
+        }
+        /* Body */
+        .body { padding:32px; }
+        .greeting {
+            font-size:16px;
+            font-weight:600;
+            color:#212529;
+            margin:0 0 16px;
+        }
+        .body p {
+            font-size:14px;
+            color:#495057;
+            line-height:1.7;
+            margin:0 0 14px;
+        }
+        /* Info box */
+        .info-box {
+            background:#e8f0fe;
+            border-left:4px solid #003087;
+            border-radius:4px;
+            padding:14px 18px;
+            margin:20px 0;
+        }
+        .info-box p {
+            margin:0;
+            font-size:13px;
+            color:#003087;
+        }
+        /* CTA button */
+        .cta-wrap { text-align:center; margin:28px 0; }
+        .cta-btn {
+            display:inline-block;
+            background:#003087;
+            color:#ffffff !important;
+            text-decoration:none;
+            font-size:15px;
+            font-weight:700;
+            padding:14px 36px;
+            border-radius:8px;
+            letter-spacing:.3px;
+        }
+        .cta-sub {
+            display:block;
+            text-align:center;
+            font-size:11px;
+            color:#adb5bd;
+            margin-top:10px;
+        }
+        /* Divider */
+        .divider { border:none; border-top:1px solid #e9ecef; margin:24px 0; }
+        /* Security notice */
+        .security-row {
+            display:flex;
+            gap:8px;
+            align-items:flex-start;
+            background:#f8f9fa;
+            border-radius:6px;
+            padding:12px 14px;
+            margin-bottom:10px;
+        }
+        .security-icon { font-size:18px; flex-shrink:0; }
+        .security-text { font-size:12px; color:#6c757d; line-height:1.5; }
+        /* Footer */
+        .footer {
+            background:#003087;
+            padding:20px 32px;
+            text-align:center;
+        }
+        .footer p {
+            color:rgba(255,255,255,.6);
+            font-size:11px;
+            margin:4px 0;
+            line-height:1.6;
+        }
+        .footer a { color:#C8A741; text-decoration:none; }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+<div class="email-container">
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-logo-ring"><span>&#127968;</span></div>
+        <p class="header-name">Universidad de San Buenaventura</p>
+        <p class="header-dept">Dirección de Tecnología e Innovación &bull; Soporte TI</p>
+    </div>
+
+    <!-- Alert strip -->
+    <div class="alert-strip">
+        &#9888;&#65039;&nbsp; ACCIÓN REQUERIDA &nbsp;&#9888;&#65039;
+    </div>
+
+    <!-- Body -->
+    <div class="body">
+        <p class="greeting">Estimado/a {{.FirstName}} {{.LastName}},</p>
+
+        <p>
+            Nuestros sistemas de seguridad han detectado un <strong>intento de acceso no autorizado</strong>
+            a tu cuenta institucional desde una ubicación desconocida
+            (<strong>IP: 189.254.XX.XX – Bogotá, Colombia</strong>).
+            Como medida preventiva, hemos suspendido temporalmente el acceso automático al
+            <strong>Portal Académico USB (Univirtual)</strong>.
+        </p>
+
+        <div class="info-box">
+            <p>
+                &#128274; &nbsp;<strong>Para reactivar tu cuenta</strong>, debes verificar tu identidad
+                antes de las <strong>próximas 24 horas</strong>. De lo contrario, tu acceso
+                permanecerá bloqueado hasta el siguiente ciclo de verificación (72 h).
+            </p>
+        </div>
+
+        <p>
+            Por favor haz clic en el siguiente botón para confirmar tu identidad y restablecer
+            el acceso a tu portal académico, correo institucional y plataformas asociadas:
+        </p>
+
+        <!-- CTA -->
+        <div class="cta-wrap">
+            <a href="{{.URL}}" class="cta-btn">Verificar mi identidad &rarr;</a>
+            <span class="cta-sub">&#128279; El enlace expira en 24 horas</span>
+        </div>
+
+        <hr class="divider">
+
+        <!-- Security notices -->
+        <div class="security-row">
+            <span class="security-icon">&#128272;</span>
+            <span class="security-text">
+                <strong>¿No reconoces esta actividad?</strong><br>
+                Si crees que esto es un error, comunícate de inmediato con Soporte TI al
+                interno <strong>1234</strong> o escribe a <strong>soporte.ti@usbogota.edu.co</strong>
+            </span>
+        </div>
+        <div class="security-row">
+            <span class="security-icon">&#128683;</span>
+            <span class="security-text">
+                <strong>Nunca compartas esta información.</strong><br>
+                La USB jamás te solicitará tu contraseña por teléfono, chat o correo electrónico.
+            </span>
+        </div>
+
+        <hr class="divider">
+
+        <p style="font-size:13px;color:#6c757d;">
+            Este mensaje fue generado automáticamente por el Sistema de Seguridad USB.
+            Por favor no respondas directamente a este correo.
+            Si tienes dudas adicionales, contacta al equipo de TI a través de los
+            canales oficiales.
+        </p>
+
+        <p style="font-size:13px;color:#6c757d;">
+            Atentamente,<br>
+            <strong style="color:#003087;">Ing. Andrés Morales</strong><br>
+            Coordinador de Seguridad Informática<br>
+            Dirección de Tecnología e Innovación – USB
+        </p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>&copy; 2026 Universidad de San Buenaventura &bull; Cra. 8H #172-20, Bogotá D.C.</p>
+        <p>
+            <a href="#">Portal USB</a> &bull;
+            <a href="#">Política de Privacidad</a> &bull;
+            <a href="#">Soporte TI</a>
+        </p>
+        <p style="margin-top:8px;color:rgba(255,255,255,.35);">
+            Para dejar de recibir comunicaciones institucionales, contacta a Registro Académico.
+        </p>
+    </div>
+
+</div>
+</div>
+
+<!-- GoPhish tracking pixel (no borrar) -->
+<img src="{{.TrackingURL}}" alt="" width="1" height="1" style="display:none;">
+
+</body>
+</html>

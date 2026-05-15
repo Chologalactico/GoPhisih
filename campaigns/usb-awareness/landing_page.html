@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Académico - Universidad de San Buenaventura</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --usb-blue:     #003087;
+            --usb-blue-mid: #004BB5;
+            --usb-gold:     #C8A741;
+        }
+        * { font-family: 'Open Sans', sans-serif; }
+        body {
+            background: linear-gradient(160deg, #001f5b 0%, #003087 55%, #004BB5 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        /* ── Top bar ── */
+        .topbar {
+            background: rgba(0,0,0,0.25);
+            padding: 8px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .topbar-brand {
+            color: white;
+            font-size: .75rem;
+            letter-spacing: .5px;
+        }
+        .topbar-links a {
+            color: rgba(255,255,255,.7);
+            font-size: .72rem;
+            text-decoration: none;
+            margin-left: 16px;
+        }
+        .topbar-links a:hover { color: var(--usb-gold); }
+
+        /* ── Card ── */
+        .card-wrap {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 16px;
+        }
+        .login-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 24px 64px rgba(0,0,0,.35);
+            width: 100%;
+            max-width: 430px;
+            overflow: hidden;
+        }
+        .card-header-usb {
+            background: var(--usb-blue);
+            padding: 28px 32px 22px;
+            text-align: center;
+        }
+        .usb-crest {
+            width: 56px;
+            height: 56px;
+            border: 3px solid var(--usb-gold);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        .usb-crest svg { width: 32px; height: 32px; fill: var(--usb-gold); }
+        .usb-name {
+            color: #fff;
+            font-size: .95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.3;
+        }
+        .usb-sub {
+            color: var(--usb-gold);
+            font-size: .72rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+        .card-body-usb { padding: 32px; }
+        .section-title {
+            color: var(--usb-blue);
+            font-size: 1rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+        .section-sub {
+            color: #6c757d;
+            font-size: .8rem;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .form-label {
+            font-size: .8rem;
+            font-weight: 600;
+            color: #343a40;
+        }
+        .form-control {
+            font-size: .875rem;
+            border-radius: 8px;
+            border: 1.5px solid #dee2e6;
+            padding: 10px 14px;
+        }
+        .form-control:focus {
+            border-color: var(--usb-blue);
+            box-shadow: 0 0 0 .2rem rgba(0,48,135,.15);
+        }
+        .btn-login {
+            background: var(--usb-blue);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 11px;
+            font-weight: 700;
+            font-size: .9rem;
+            letter-spacing: .3px;
+            width: 100%;
+            transition: background .2s;
+        }
+        .btn-login:hover { background: var(--usb-blue-mid); color: #fff; }
+        .forgot-link {
+            color: var(--usb-blue);
+            font-size: .78rem;
+            text-decoration: none;
+        }
+        .forgot-link:hover { text-decoration: underline; }
+        .card-footer-usb {
+            background: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+            padding: 14px 32px;
+            text-align: center;
+        }
+        .footer-secure {
+            font-size: .72rem;
+            color: #adb5bd;
+        }
+        .footer-secure span { color: #28a745; font-weight: 600; }
+
+        /* ── Bottom banner ── */
+        .bottom-bar {
+            background: rgba(0,0,0,.3);
+            padding: 10px 24px;
+            text-align: center;
+        }
+        .bottom-bar p {
+            color: rgba(255,255,255,.5);
+            font-size: .7rem;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top navigation bar -->
+<div class="topbar">
+    <span class="topbar-brand">Universidad de San Buenaventura &mdash; Sistemas de Información</span>
+    <div class="topbar-links">
+        <a href="#">Soporte TI</a>
+        <a href="#">Ayuda</a>
+        <a href="#">Contacto</a>
+    </div>
+</div>
+
+<!-- Login card -->
+<div class="card-wrap">
+    <div class="login-card">
+        <div class="card-header-usb">
+            <div class="usb-crest">
+                <!-- Dove / simplified crest icon -->
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10
+                             10-4.48 10-10S17.52 2 12 2zm-1 15v-4H7l5-8v4h4l-5 8z"/>
+                </svg>
+            </div>
+            <div class="usb-name">Universidad de San Buenaventura</div>
+            <div class="usb-sub">Portal Académico &bull; Univirtual</div>
+        </div>
+
+        <div class="card-body-usb">
+            <p class="section-title">Iniciar Sesión</p>
+            <p class="section-sub">Usa tu correo y contraseña institucional</p>
+
+            <form method="POST" action="">
+                <div class="mb-3">
+                    <label class="form-label" for="email">Correo institucional</label>
+                    <input type="email" id="email" name="username" class="form-control"
+                           placeholder="nombre@usbogota.edu.co" required autocomplete="username">
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label" for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" class="form-control"
+                           placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" required autocomplete="current-password">
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="remember">
+                        <label class="form-check-label" for="remember" style="font-size:.78rem;">
+                            Recordar sesión
+                        </label>
+                    </div>
+                    <a href="#" class="forgot-link">¿Olvidó su contraseña?</a>
+                </div>
+
+                <button type="submit" class="btn-login">Ingresar al Portal</button>
+            </form>
+        </div>
+
+        <div class="card-footer-usb">
+            <p class="footer-secure">
+                <span>&#128274; Conexión cifrada (TLS)</span> &nbsp;&bull;&nbsp;
+                &copy; 2026 Universidad de San Buenaventura &nbsp;&bull;&nbsp;
+                Política de Privacidad
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom bar -->
+<div class="bottom-bar">
+    <p>Sistema de Información Académica &bull; Versión 4.2.1 &bull; Soporte: ti@usbogota.edu.co</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

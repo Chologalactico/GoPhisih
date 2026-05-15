@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerta de Seguridad – USB Concientización</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --usb-blue: #003087;
+            --usb-gold: #C8A741;
+            --danger:   #dc3545;
+            --warning:  #fd7e14;
+            --success:  #198754;
+        }
+        * { font-family: 'Open Sans', sans-serif; }
+        body { background: #f4f6fb; }
+
+        /* ── Hero banner ── */
+        .hero {
+            background: linear-gradient(135deg, #6f0000 0%, #c0392b 100%);
+            color: white;
+            padding: 48px 24px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 20px,
+                rgba(255,255,255,.03) 20px,
+                rgba(255,255,255,.03) 40px
+            );
+        }
+        .hero-icon {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,.3));
+        }
+        .hero h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: .5px;
+            margin-bottom: 8px;
+        }
+        .hero p {
+            font-size: 1.05rem;
+            opacity: .9;
+            max-width: 540px;
+            margin: 0 auto;
+        }
+        .badge-test {
+            display: inline-block;
+            background: rgba(255,255,255,.15);
+            border: 1.5px solid rgba(255,255,255,.4);
+            border-radius: 20px;
+            padding: 4px 16px;
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        /* ── What happened ── */
+        .what-happened {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            border-radius: 8px;
+            padding: 20px 24px;
+        }
+        .what-happened h5 { color: #856404; font-weight: 700; }
+        .what-happened p  { color: #664d03; font-size: .9rem; margin: 0; }
+
+        /* ── Steps ── */
+        .step-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0,0,0,.07);
+            padding: 20px 24px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            height: 100%;
+        }
+        .step-num {
+            min-width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1rem;
+            color: white;
+            flex-shrink: 0;
+        }
+        .step-num.red    { background: var(--danger); }
+        .step-num.orange { background: var(--warning); }
+        .step-num.green  { background: var(--success); }
+        .step-num.blue   { background: var(--usb-blue); }
+        .step-title {
+            font-weight: 700;
+            font-size: .9rem;
+            color: #212529;
+            margin-bottom: 4px;
+        }
+        .step-desc {
+            font-size: .82rem;
+            color: #6c757d;
+            margin: 0;
+        }
+
+        /* ── Tips ── */
+        .tip-item {
+            background: white;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--usb-blue);
+            font-size: .875rem;
+            color: #343a40;
+        }
+        .tip-item strong { color: var(--usb-blue); }
+
+        /* ── Stats ── */
+        .stat-box {
+            background: var(--usb-blue);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        .stat-num {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--usb-gold);
+        }
+        .stat-label {
+            font-size: .78rem;
+            opacity: .85;
+            margin: 0;
+        }
+
+        /* ── Footer ── */
+        .page-footer {
+            background: var(--usb-blue);
+            color: rgba(255,255,255,.7);
+            padding: 24px;
+            text-align: center;
+            font-size: .78rem;
+            margin-top: 48px;
+        }
+        .page-footer strong { color: var(--usb-gold); }
+
+        /* ── Timer ── */
+        #timer { font-variant-numeric: tabular-nums; }
+    </style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+    <span class="hero-icon">&#9888;&#65039;</span>
+    <div class="badge-test">&#128272; Simulación de Phishing</div>
+    <h1>¡ACABAS DE CAER EN UNA PRUEBA DE PHISHING!</h1>
+    <p>No te preocupes, <strong>esto fue un ejercicio de concientización</strong> organizado por el
+       Departamento de Tecnología de la Universidad de San Buenaventura.<br>
+       No se ha comprometido ningún sistema real.</p>
+</div>
+
+<div class="container py-5">
+
+    <!-- What happened -->
+    <div class="what-happened mb-5">
+        <h5>&#128269; ¿Qué acaba de pasar?</h5>
+        <p>
+            Recibiste un correo que simulaba ser del equipo de Soporte TI de la USB.
+            Al hacer clic en el enlace e ingresar tus datos, <strong>un atacante real habría obtenido
+            acceso a tu cuenta institucional</strong>. En esta prueba, esas credenciales
+            <u>no fueron almacenadas ni usadas</u> para nada fuera del reporte de la campaña.
+        </p>
+    </div>
+
+    <!-- Immediate steps -->
+    <h4 class="fw-bold mb-3" style="color: var(--usb-blue);">
+        &#9201;&#65039; Qué hacer AHORA MISMO
+    </h4>
+    <div class="row g-3 mb-5">
+        <div class="col-md-6">
+            <div class="step-card">
+                <div class="step-num red">1</div>
+                <div>
+                    <p class="step-title">Cambia tu contraseña institucional</p>
+                    <p class="step-desc">Ve a <strong>portal.usbogota.edu.co → Mi Perfil → Cambiar contraseña</strong>
+                       aunque sea una prueba, practica el hábito.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="step-card">
+                <div class="step-num orange">2</div>
+                <div>
+                    <p class="step-title">Activa la verificación en dos pasos (2FA)</p>
+                    <p class="step-desc">Incluso si alguien roba tu contraseña, el 2FA impide el acceso
+                       sin tu teléfono.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="step-card">
+                <div class="step-num green">3</div>
+                <div>
+                    <p class="step-title">Reporta correos sospechosos</p>
+                    <p class="step-desc">Usa el botón "Reportar phishing" en tu cliente de correo o escribe a
+                       <strong>seguridad@usbogota.edu.co</strong>.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="step-card">
+                <div class="step-num blue">4</div>
+                <div>
+                    <p class="step-title">Completa el módulo de seguridad</p>
+                    <p class="step-desc">Ingresa a Univirtual → Campus Virtual → Módulo "Ciberseguridad para todos"
+                       (15 min).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How to detect phishing -->
+    <h4 class="fw-bold mb-3" style="color: var(--usb-blue);">
+        &#128270; Cómo detectar un phishing
+    </h4>
+    <div class="mb-5">
+        <div class="tip-item">
+            <strong>&#128279; Verifica la URL antes de hacer clic.</strong>
+            El dominio legítimo de la USB es <code>usbogota.edu.co</code>.
+            Cualquier variación (usb-portal.com, univirtual-usb.net) es falsa.
+        </div>
+        <div class="tip-item">
+            <strong>&#9888;&#65039; Desconfía de la urgencia.</strong>
+            Mensajes como "Tu cuenta será bloqueada en 24 horas" son una táctica de presión clásica.
+        </div>
+        <div class="tip-item">
+            <strong>&#128231; Revisa el remitente con cuidado.</strong>
+            <code>soporte@usbogota.edu.co</code> es válido.
+            <code>soporte@usbogota-edu.com</code> es una trampa.
+        </div>
+        <div class="tip-item">
+            <strong>&#128274; HTTPS no garantiza que el sitio sea legítimo.</strong>
+            El candado solo indica que la conexión está cifrada, no que el sitio sea auténtico.
+        </div>
+        <div class="tip-item">
+            <strong>&#128222; Ante la duda, llama directamente.</strong>
+            Comunícate con el área de TI por los canales oficiales antes de ingresar credenciales.
+        </div>
+    </div>
+
+    <!-- Stats row -->
+    <h4 class="fw-bold mb-3" style="color: var(--usb-blue);">
+        &#128202; ¿Por qué esto importa?
+    </h4>
+    <div class="row g-3 mb-5">
+        <div class="col-6 col-md-3">
+            <div class="stat-box">
+                <div class="stat-num">91%</div>
+                <p class="stat-label">de los ciberataques comienzan con un correo de phishing</p>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-box">
+                <div class="stat-num">3.4B</div>
+                <p class="stat-label">correos de phishing se envían cada día en el mundo</p>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-box">
+                <div class="stat-num">$4.9M</div>
+                <p class="stat-label">costo promedio de una brecha de datos en 2024 (IBM)</p>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-box">
+                <div class="stat-num">60s</div>
+                <p class="stat-label">es todo lo que tarda un atacante en explotar credenciales robadas</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center p-4 rounded-3" style="background: #e8f0fe;">
+        <h5 class="fw-bold mb-2" style="color: var(--usb-blue);">
+            &#127891; ¿Quieres aprender más?
+        </h5>
+        <p class="text-muted mb-3" style="font-size:.9rem;">
+            Accede al módulo de ciberseguridad en la plataforma Univirtual y obtén tu certificado de
+            concientización en seguridad digital.
+        </p>
+        <a href="https://www.usbogota.edu.co" target="_blank"
+           class="btn text-white fw-bold px-4 py-2"
+           style="background: var(--usb-blue); border-radius: 8px;">
+            Ir al Portal USB &#8594;
+        </a>
+    </div>
+
+</div>
+
+<!-- Footer -->
+<div class="page-footer">
+    <strong>Universidad de San Buenaventura &mdash; Departamento de Tecnología e Innovación</strong><br>
+    Este ejercicio fue autorizado por la Dirección de Sistemas. &bull; Simulación confidencial.<br>
+    Para consultas: <strong>seguridad@usbogota.edu.co</strong>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
