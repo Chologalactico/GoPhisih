@@ -41,10 +41,11 @@ Puertos que deben estar libres: `3333`, `8080`, `8025`, `9000`
 
 ## Instalación y primer arranque
 
-### 1. Ubicarse en el directorio del proyecto
+### 1. Clonar el repositorio
 
 ```bash
-cd "C:\Users\galac\Documents\GoPhisis"
+git clone https://github.com/Chologalactico/GoPhisih.git
+cd GoPhisih
 ```
 
 ### 2. Levantar todos los servicios
@@ -56,7 +57,11 @@ docker compose up -d
 ### 3. Obtener la contraseña inicial de GoPhish
 
 ```bash
+# Windows
 docker compose logs gophish | findstr "password"
+
+# Linux / macOS
+docker compose logs gophish | grep "password"
 ```
 
 Verás una línea como esta:
@@ -104,6 +109,7 @@ El script `setup.py` configura todo GoPhish en un solo comando: landing page, em
 ### 2. Ejecutar el script
 
 ```bash
+cd GoPhisih
 python campaigns/usb-awareness/setup.py --api-key TU_API_KEY
 ```
 
@@ -159,11 +165,11 @@ Salida esperada:
 **Ejemplos:**
 
 ```bash
-# Lanzar en 10 minutos
+# Lanzar en 10 minutos en lugar de 2
 python campaigns/usb-awareness/setup.py --api-key TU_API_KEY --delay 10
 
-# Usar un CSV propio
-python campaigns/usb-awareness/setup.py --api-key TU_API_KEY --csv mi_lista_real.csv
+# Usar un CSV propio con tus usuarios
+python campaigns/usb-awareness/setup.py --api-key TU_API_KEY --csv mi_lista.csv
 ```
 
 ---
@@ -253,19 +259,23 @@ docker compose up -d
 # Ver logs en tiempo real (todos los servicios)
 docker compose logs -f
 
-# Ver solo logs de GoPhish (incluye la contraseña inicial)
-docker compose logs gophish | findstr "password"
+# Ver solo logs de GoPhish
+docker compose logs -f gophish
+
+# Obtener la contraseña inicial de GoPhish
+docker compose logs gophish | grep "password"        # Linux / macOS
+docker compose logs gophish | findstr "password"     # Windows
 
 # Detener sin borrar datos
 docker compose down
 
-# Detener Y borrar base de datos (reset completo — nueva contraseña al reiniciar)
+# Detener Y borrar base de datos (reset completo — genera nueva contraseña al reiniciar)
 docker compose down -v
 
 # Reiniciar un servicio específico
 docker compose restart gophish
 
-# Ver estado de contenedores
+# Ver estado de los contenedores
 docker compose ps
 ```
 
@@ -274,14 +284,14 @@ docker compose ps
 ## Estructura del proyecto
 
 ```
-GoPhisis/
+GoPhisih/
 ├── docker-compose.yml                   ← Orquesta los 3 servicios
 ├── Dockerfile                           ← Construye la imagen de GoPhish 0.12.1
-├── .env                                 ← Puertos, versión y timezone
+├── .env                                 ← Puertos, versión y timezone (ajustable)
 ├── config/
 │   └── config.json                      ← Configuración interna de GoPhish
 └── campaigns/
-    └── usb-awareness/
+    └── usb-awareness/                   ← Campaña de ejemplo para USB
         ├── setup.py                     ← Script de configuración automática (5 pasos)
         ├── usuarios_prueba.csv          ← 15 usuarios de prueba (estudiantes, docentes, admins)
         ├── landing_page.html            ← Portal Académico USB falso
